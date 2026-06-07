@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:tns="http://fiap.com.br/defenseshield/risk-alerts"
+           targetNamespace="http://fiap.com.br/defenseshield/risk-alerts"
+           elementFormDefault="qualified">
+
+    <xs:element name="getRiskAnalysisRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="alertId" type="xs:long"/>
+                <xs:element name="riskType" type="xs:string"/>
+                <xs:element name="severity" type="xs:string"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="getRiskAnalysisResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="alertId" type="xs:long"/>
+                <xs:element name="riskScore" type="xs:int"/>
+                <xs:element name="recommendation" type="xs:string"/>
+                <xs:element name="priorityLevel" type="xs:string"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="processRiskAlertRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="title" type="xs:string"/>
+                <xs:element name="riskType" type="xs:string"/>
+                <xs:element name="severity" type="xs:string"/>
+                <xs:element name="latitude" type="xs:double"/>
+                <xs:element name="longitude" type="xs:double"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="processRiskAlertResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="riskScore" type="xs:int"/>
+                <xs:element name="recommendation" type="xs:string"/>
+                <xs:element name="priorityLevel" type="xs:string"/>
+                <xs:element name="processedAt" type="xs:string"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+</xs:schema>

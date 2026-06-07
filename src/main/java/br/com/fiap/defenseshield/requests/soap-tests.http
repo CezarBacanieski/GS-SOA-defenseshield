@@ -1,0 +1,34 @@
+### Evidencia 16 - SOAP getRiskAnalysis
+POST http://localhost:8080/ws
+Content-Type: text/xml; charset=utf-8
+
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
+                  xmlns:ris="http://fiap.com.br/defenseshield/risk-alerts">
+    <soapenv:Header/>
+    <soapenv:Body>
+        <ris:getRiskAnalysisRequest>
+            <ris:alertId>1</ris:alertId>
+            <ris:riskType>FIRE</ris:riskType>
+            <ris:severity>CRITICAL</ris:severity>
+        </ris:getRiskAnalysisRequest>
+    </soapenv:Body>
+</soapenv:Envelope>
+
+
+### Evidencia 17 - SOAP processRiskAlert
+POST http://localhost:8080/ws
+Content-Type: text/xml; charset=utf-8
+
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
+                  xmlns:ris="http://fiap.com.br/defenseshield/risk-alerts">
+    <soapenv:Header/>
+    <soapenv:Body>
+        <ris:processRiskAlertRequest>
+            <ris:title>Falha em infraestrutura critica</ris:title>
+            <ris:riskType>INFRASTRUCTURE_FAILURE</ris:riskType>
+            <ris:severity>HIGH</ris:severity>
+            <ris:latitude>-22.9068</ris:latitude>
+            <ris:longitude>-43.1729</ris:longitude>
+        </ris:processRiskAlertRequest>
+    </soapenv:Body>
+</soapenv:Envelope>
